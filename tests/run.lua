@@ -324,4 +324,6 @@ test("Demo, drag, reset, docking and takeover by a real drop", function(c)
     assert(not frame:IsShown())
 end)
 
+assert(loadfile("tests/raid.lua"))(test, has)
+
 print(("%d tests passed"):format(passed))

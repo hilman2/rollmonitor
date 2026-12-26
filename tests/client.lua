@@ -4,7 +4,7 @@ return function()
     local client = {
         roster = { player = "me", party1 = "A", party2 = "B" },
         gear = {}, itemTypes = {}, encounters = {}, calls = {}, cleared = 0,
-        secret = {}, tooltip = {},
+        secret = {}, tooltip = {}, rolls = {}, names = { me = "Tank", A = "Ada", B = "Ben" }, realms = {},
     }
     local env = setmetatable({
         Enum = { EncounterLootDropRollState = {
@@ -19,11 +19,19 @@ return function()
             end,
         },
         UnitGUID = function(unit) return client.roster[unit] end,
-        UnitName = function() return "Tank" end,
+        UnitName = function(unit)
+            local guid = client.roster[unit]
+            return client.names[guid], client.realms[guid]
+        end,
+        GetNormalizedRealmName = function() return "Home" end,
         UnitClass = function() return "Paladin", "PALADIN" end,
         IsInRaid = function() return client.raid end,
+        RANDOM_ROLL_RESULT = "%s rolls %d (%d-%d)",
+        RandomRoll = function(low, high)
+            client.rolls[#client.rolls + 1] = { low, high }
+        end,
         GetNumSubgroupMembers = function() return 2 end,
-        GetNumGroupMembers = function() return 10 end,
+        GetNumGroupMembers = function() return client.size or 10 end,
         CanInspect = function() return not client.blocked end,
         InCombatLockdown = function() return client.combat end,
         CheckInteractDistance = function(unit, index)
@@ -71,12 +79,12 @@ return function()
     for name in string.gmatch([[
         EnableMouse SetClampedToScreen SetMovable RegisterForDrag SetFrameStrata
         SetBackdrop SetBackdropColor SetBackdropBorderColor SetJustifyH SetWordWrap SetWidth
-        SetTextColor SetColorTexture SetAllPoints SetVerticalScroll ClearAllPoints
+        SetAllPoints SetVerticalScroll ClearAllPoints
         StartMoving StopMovingOrSizing
     ]], "%S+") do frame[name] = noop end
     function env.CreateFrame(kind, name, parent)
         local f = setmetatable({
-            events = {}, scripts = {}, children = {}, shown = true, kind = kind,
+            events = {}, scripts = {}, children = {}, shown = true, kind = kind, parent = parent,
         }, { __index = frame })
         frames[#frames + 1] = f
         if parent then parent.children[#parent.children + 1] = f end
@@ -100,6 +108,16 @@ return function()
     function frame:SetPoint(...) self.point = { ... } end
     function frame:SetScrollChild(child) self.scrollChild = child end
     function frame:SetText(text) self.text = text end
+    function frame:SetColorTexture(...) self.color = { ... } end
+    function frame:SetTextColor(...) self.color = { ... } end
+    function frame:SetEnabled(value) self.disabled = not value end
+    function frame:SetShown(value) if value then self:Show() else self:Hide() end end
+    function frame:IsVisible() return self.shown and (not self.parent or self.parent:IsVisible()) end
+    function frame:click()
+        assert(self:IsVisible() and not self.disabled, "Button unavailable")
+        self:fire("OnMouseDown", "LeftButton")
+        self:fire("OnClick", "LeftButton")
+    end
     function frame:CreateFontString() return env.CreateFrame("FontString", nil, self) end
     function frame:CreateTexture() return env.CreateFrame("Texture", nil, self) end
     function frame:IsShown() return self.shown end

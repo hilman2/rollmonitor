@@ -1,12 +1,14 @@
 ## Interface: 16001
 ## Title: RollMonitor
-## Notes: Zeigt die Entscheidungen bei Gruppenbeute und die Ausrüstung der Spieler mit Bedarf.
-## Version: 0.1.0
+## Notes: Zeigt Gruppenbeute, Ausrüstung bei Bedarf und manuelle Raidwürfe mit eigenem Wurf und Höchstwurf.
+## Version: 0.2.0
 ## IconTexture: Interface\Icons\INV_Misc_Dice_02
 ## OptionalDeps: SpootsLoots
 ## SavedVariables: RollMonitorDB
 
 Rolls.lua
+Raid.lua
 Equipment.lua
+RaidWindow.lua
 Window.lua
 Main.lua

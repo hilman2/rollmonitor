@@ -2,7 +2,7 @@
 
 # RollMonitor
 
-RollMonitor zeigt bei Gruppenbeute in WoW Forever 1.60.1 für jeden Gegenstand, wer **Bedarf**, **Gier** oder **Passen** gewählt hat und wer noch überlegt. Halte die Maus über eine grüne Bedarfszeile, um die Beute mit der aktuell angelegten Ausrüstung dieses Spielers zu vergleichen.
+RollMonitor zeigt in WoW Forever 1.60.1 manuelle Raidwürfe und die Entscheidungen bei Gruppenbeute. Im Raid siehst du deinen eigenen Wurf und den aktuellen Höchstwurf. Bei Gruppenbeute kannst du die Ausrüstung der Spieler mit Bedarf vergleichen.
 
 ## Mit WowUp installieren
 
@@ -16,15 +16,30 @@ Zur manuellen Installation lade das ZIP mit der Endung `-forever.zip` aus dem [a
 
 RollMonitor funktioniert eigenständig. Wenn du [Spoots Loots](https://www.curseforge.com/wow/addons/spoots-loots-loot-roll-window-need-greed-rolls) verwendest, kannst du es ebenfalls aktiviert lassen.
 
-Gib im Spiel `/rollmonitor test` ein und halte die Maus auf deinen Namen. Die Vorschau verwendet deinen Ring oder deine Brustausrüstung als Beispiel. Gib denselben Befehl noch einmal ein, um die Vorschau zu schließen.
+- Mit `/rollmonitor raidtest` öffnest du die Raidvorschau. Klicke auf **Testwurf** und blättere durch die Ergebnisse. Der Test sendet keinen Wurf an den Raid.
+- Mit `/rollmonitor test` öffnest du die Vorschau für Gruppenbeute. Halte die Maus auf deinen Namen, um deinen Ring oder deine Brustausrüstung zu sehen.
 
-## Beim Würfeln
+Gib denselben Befehl noch einmal ein, um die Vorschau zu schließen. Du kannst das Fenster an der Titelleiste verschieben. RollMonitor merkt sich die Position. Mit `/rollmonitor reset` stellst du die automatische Platzierung wieder her.
 
-Das Fenster öffnet sich automatisch neben Spoots Loots. Du kannst es an der Titelleiste verschieben. RollMonitor merkt sich die Position. Mit `/rollmonitor reset` stellst du die automatische Platzierung wieder her.
+## Manuelle Raidwürfe
+
+Wenn jemand im Raidchat, in einer Raidwarnung oder im Instanzchat des Raids einen einzelnen Gegenstand verlinkt, öffnet sich oben im Fenster eine Würfelrunde.
+
+1. Prüfe den Gegenstand. Klicke auf **Würfeln** oder gib wie gewohnt `/roll` ein. Der Knopf würfelt einmal von 1 bis 100. Sobald dein Ergebnis eintrifft, steht es anstelle des Knopfs.
+2. Der höchste Wurf ist **gold** markiert, dein Ergebnis **hellblau**. Bei Gleichstand markiert RollMonitor alle Spitzenwürfe. Die Verteilung entscheidet der Raid.
+3. Ab sieben Würfen kannst du mit den Pfeilen blättern. Der Spitzenwurf und dein Ergebnis bleiben sichtbar. Mit **X** schließt du die Runde.
+
+Pro Raidmitglied zählt der erste Wurf von 1 bis 100. Andere Würfelbereiche und Nachrichten mit mehreren Itemlinks bleiben unberücksichtigt. RollMonitor ordnet die Würfe dem zuletzt einzeln geposteten Gegenstand zu. Ein neuer Link startet eine neue Runde. Derselbe Link innerhalb von zwei Sekunden gilt als Doppelpost.
+
+Nach 60 Sekunden ohne neuen gültigen Wurf endet die Erfassung. Das Ergebnis bleibt weitere 15 Sekunden sichtbar und länger, solange die Maus im Fenster liegt. Wenn WoW Chatnachrichten vor Addons verbirgt, kann RollMonitor diese Würfe oder Links nicht erfassen.
+
+## Gruppenbeute
+
+Das Fenster öffnet sich automatisch neben Spoots Loots. Es zeigt, wer **Bedarf**, **Gier** oder **Passen** gewählt hat und wer noch überlegt.
 
 - Halte die Maus über die Beute, um den Gegenstandstooltip zu lesen.
 - Halte die Maus über **Bedarf**, um Name, Symbol und verfügbare Gegenstandsstufe der angelegten Ausrüstung zu sehen. Bei Ringen und Schmuckstücken erscheinen beide Plätze. Bei Waffen siehst du die betroffenen Hände.
-- Deine Wahl triffst du wie bisher in Spoots Loots oder im WoW-Würfelfenster. RollMonitor würfelt nie selbst und sendet keine Chatnachrichten.
+- Deine Wahl triffst du wie bisher in Spoots Loots oder im WoW-Würfelfenster. Der Würfelknopf für manuelle Raidwürfe hat darauf keinen Einfluss.
 - Ein Haken markiert den Gewinner. Ergebnisse bleiben 15 Sekunden sichtbar. Solange die Maus im Fenster liegt, bleiben die Zeilen an ihrem Platz.
 
 ## Wenn die Ausrüstung fehlt

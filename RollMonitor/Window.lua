@@ -146,7 +146,7 @@ function RM.position()
     window:ClearAllPoints()
     if type(db.x) == "number" and type(db.y) == "number" then
         window:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", db.x, db.y)
-    elseif SpootsLootsFrame then
+    elseif SpootsLootsFrame and (not RM.raid or SpootsLootsFrame:IsShown()) then
         local right = SpootsLootsFrame:GetRight()
         local scale = SpootsLootsFrame:GetEffectiveScale() / UIParent:GetEffectiveScale()
         if right and right * scale + WIDTH + 20 <= UIParent:GetWidth() then
@@ -205,12 +205,19 @@ function RM.isHovered()
 end
 
 function RM.draw(drops, demo)
-    if #drops == 0 then
+    if #drops == 0 and not RM.raid then
         if hovered then leave(hovered) end
-        if window then window:Hide() end
+        if window then
+            RM.drawRaid(window, WIDTH - 10)
+            window:Hide()
+        end
         return
     end
     if not window then createWindow() end
+    local raidHeight, raidHint = RM.drawRaid(window, WIDTH - 10)
+    if raidHeight > 0 and #drops > 0 then raidHeight = raidHeight + 4 end
+    scroll:SetShown(#drops > 0)
+    scroll:SetPoint("TOPLEFT", window, "TOPLEFT", 5, -26 - (#drops > 0 and raidHeight or 0))
     local index, height = 0, 0
     for _, drop in ipairs(drops) do
         index = index + 1
@@ -222,9 +229,9 @@ function RM.draw(drops, demo)
         height = height + 4
     end
     for i = index + 1, #rows do rows[i]:Hide() end
-    hint:SetText(demo and "Test  ·  /rollmonitor test" or "Maus auf Bedarf für Ausrüstung")
-    content:SetHeight(height)
-    window:SetHeight(math.min(height + 31, UIParent:GetHeight() * 0.55, 460))
+    hint:SetText(raidHint or (demo and "Test  ·  /rollmonitor test" or "Maus auf Bedarf für Ausrüstung"))
+    content:SetHeight(math.max(height, 1))
+    window:SetHeight(math.min(raidHeight + height + 31, UIParent:GetHeight() * 0.55, 460))
     if not window.moving then RM.position() end
     if not window:IsShown() then scroll:SetVerticalScroll(0) end
     window:Show()

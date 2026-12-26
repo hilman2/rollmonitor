@@ -5,6 +5,6 @@ read_globals = {
     "CreateFrame", "Enum", "GameTooltip", "GetInventoryItemID", "GetInventoryItemLink", "GetNumGroupMembers",
     "GetNumSubgroupMembers", "GetTime", "InCombatLockdown", "InspectFrame", "IsInRaid", "NotifyInspect",
     "RAID_CLASS_COLORS", "SpootsLootsFrame", "UIParent", "UnitClass", "UnitGUID", "UnitName",
-    "hooksecurefunc", "issecretvalue",
+    "hooksecurefunc", "issecretvalue", "GetNormalizedRealmName", "RANDOM_ROLL_RESULT", "RandomRoll",
 }
 globals = { "RollMonitorDB", "SLASH_ROLLMONITOR1", "SlashCmdList" }
